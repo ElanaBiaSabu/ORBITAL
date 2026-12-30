@@ -10,25 +10,28 @@ import * as THREE from 'three';
  * zero CORS issues, and exact spherical equirectangular UV alignment.
  */
 
+const assetUrl = (relativePath: string): string =>
+  `${import.meta.env.BASE_URL}${relativePath.replace(/^\/+/, '')}`;
+
 const TEXTURE_PATHS = {
-  earthDay: '/textures/earth_day.jpg',
-  earthLights: '/textures/earth_lights.png',
-  earthNormal: '/textures/earth_normal.jpg',
-  earthSpecular: '/textures/earth_specular.jpg',
-  earthClouds: '/textures/earth_clouds_2k.jpg',
-  moonAlbedo: '/textures/moon_albedo.jpg',
-  moonBump: '/textures/moon_bump.jpg',
-  mercuryAlbedo: '/textures/mercury_albedo.jpg',
-  mercuryBump: '/textures/mercury_bump.jpg',
-  venusAtmosphere: '/textures/venus_atmosphere.jpg',
-  marsAlbedo: '/textures/mars_albedo.jpg',
-  marsBump: '/textures/mars_bump.jpg',
-  jupiterAlbedo: '/textures/jupiter_albedo.jpg',
-  saturnAlbedo: '/textures/saturn_albedo.jpg',
-  saturnRing: '/textures/saturn_ring.png',
-  uranusAlbedo: '/textures/uranus_albedo.jpg',
-  neptuneAlbedo: '/textures/neptune_albedo.jpg',
-  sunPhotosphere: '/textures/sun_photosphere.jpg',
+  earthDay: assetUrl('textures/earth_day.jpg'),
+  earthLights: assetUrl('textures/earth_lights.png'),
+  earthNormal: assetUrl('textures/earth_normal.jpg'),
+  earthSpecular: assetUrl('textures/earth_specular.jpg'),
+  earthClouds: assetUrl('textures/earth_clouds_2k.jpg'),
+  moonAlbedo: assetUrl('textures/moon_albedo.jpg'),
+  moonBump: assetUrl('textures/moon_bump.jpg'),
+  mercuryAlbedo: assetUrl('textures/mercury_albedo.jpg'),
+  mercuryBump: assetUrl('textures/mercury_bump.jpg'),
+  venusAtmosphere: assetUrl('textures/venus_atmosphere.jpg'),
+  marsAlbedo: assetUrl('textures/mars_albedo.jpg'),
+  marsBump: assetUrl('textures/mars_bump.jpg'),
+  jupiterAlbedo: assetUrl('textures/jupiter_albedo.jpg'),
+  saturnAlbedo: assetUrl('textures/saturn_albedo.jpg'),
+  saturnRing: assetUrl('textures/saturn_ring.png'),
+  uranusAlbedo: assetUrl('textures/uranus_albedo.jpg'),
+  neptuneAlbedo: assetUrl('textures/neptune_albedo.jpg'),
+  sunSdoEuv: assetUrl('textures/sun_sdo_euv.jpg'),
 } as const;
 
 export type TextureKey = keyof typeof TEXTURE_PATHS;

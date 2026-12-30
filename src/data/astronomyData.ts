@@ -66,7 +66,10 @@ export interface DeepSpaceObject {
   sources: SourceReference[];
 }
 
-export const HERO_IMAGE_URL = '/src/assets/images/hero_orbital_planet_1798611987733.jpg';
+const assetUrl = (relativePath: string): string =>
+  `${import.meta.env.BASE_URL}${relativePath.replace(/^\/+/, '')}`;
+
+export const HERO_IMAGE_URL = assetUrl('src/assets/images/hero_orbital_planet_1798611987733.jpg');
 
 export const PLANETS: PlanetData[] = [
   {
@@ -206,7 +209,7 @@ export const PLANETS: PlanetData[] = [
       'Our unusually large Moon stabilizes Earth’s axial obliquity and raises ocean tides across the globe.',
     ],
     visualMode: 'image',
-    imageUrl: '/src/assets/images/planet_earth_orbital_1798611986963.jpg',
+    imageUrl: assetUrl('src/assets/images/planet_earth_orbital_1798611986963.jpg'),
     mediaType: 'Spacecraft-derived map',
     mediaCredit:
       '4K NASA Blue Marble day map, Black Marble night city lights, normal relief, calibrated ocean roughness, and 2K cloud alpha layer with Rayleigh atmosphere.',
@@ -311,7 +314,7 @@ export const PLANETS: PlanetData[] = [
       'Europa harbors a global salty ocean hidden beneath an icy shell, a prime target for astrobiology research.',
     ],
     visualMode: 'image',
-    imageUrl: '/src/assets/images/planet_jupiter_orbital_1798611989061.jpg',
+    imageUrl: assetUrl('src/assets/images/planet_jupiter_orbital_1798611989061.jpg'),
     mediaType: 'Spacecraft-derived map',
     mediaCredit:
       '2K Jovian atmospheric map derived from NASA Voyager / Cassini mosaics (CC BY 4.0) with limb-darkening haze and illustrative Galilean moon orbits.',
@@ -364,7 +367,7 @@ export const PLANETS: PlanetData[] = [
       'In March 2025, the International Astronomical Union recognized 128 additional small moons, bringing Saturn’s total to 274.',
     ],
     visualMode: 'image',
-    imageUrl: '/src/assets/images/planet_saturn_orbital_1798611988408.jpg',
+    imageUrl: assetUrl('src/assets/images/planet_saturn_orbital_1798611988408.jpg'),
     mediaType: 'Spacecraft-derived map',
     mediaCredit:
       '2K Saturn cloud map and radial ring transparency profile derived from NASA/ESA/ASI Cassini data (CC BY 4.0), with analytical planet-ring shadows and hazy Titan.',
@@ -509,7 +512,7 @@ export const DEEP_SPACE_OBJECTS: DeepSpaceObject[] = [
       'The light seen tonight departed Andromeda when early hominins were first walking across prehistoric Earth.',
     ],
     visualMode: 'image',
-    imageUrl: '/src/assets/images/discover_andromeda_galaxy_1798611989974.jpg',
+    imageUrl: assetUrl('src/assets/images/discover_andromeda_galaxy_1798611989974.jpg'),
     mediaType: 'Generated artwork',
     mediaCredit:
       'Generated editorial astrophotography inspired by NASA Hubble and ground-based visible-light mosaics of M31. Not a telescope exposure.',
@@ -539,7 +542,7 @@ export const DEEP_SPACE_OBJECTS: DeepSpaceObject[] = [
       'Featured among the iconic first-light science images released by the James Webb Space Telescope in July 2022.',
     ],
     visualMode: 'image',
-    imageUrl: '/src/assets/images/discover_carina_nebula_1798611990262.jpg',
+    imageUrl: assetUrl('src/assets/images/discover_carina_nebula_1798611990262.jpg'),
     mediaType: 'Generated artwork',
     mediaCredit:
       'Generated artwork inspired by NASA/ESA/CSA JWST NIRCam observations of NGC 3372 “Cosmic Cliffs.” Not a telescope exposure.',

@@ -221,7 +221,7 @@ export function createRealisticSun(radius = 3.25, onReady?: () => void): Realist
   group.add(photoMesh);
   disposables.push(photoGeo, photoMat);
 
-  loader.load('/textures/sun_sdo_euv.jpg', (tex) => {
+  loader.load(`${import.meta.env.BASE_URL}textures/sun_sdo_euv.jpg`, (tex) => {
     if (disposed) {
       tex.dispose();
       return;
