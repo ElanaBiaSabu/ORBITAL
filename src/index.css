@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "DM Sans", system-ui, -apple-system, sans-serif;
+
+  --color-void: #04070E;
+  --color-navy: #091022;
+  --color-surface: #0C1428;
+  --color-elevated: #111B33;
+  --color-line: rgba(148, 179, 232, 0.14);
+  --color-accent-cyan: #38BDF8;
+  --color-accent-blue: #3B82F6;
+  --color-accent-violet: #8B5CF6;
+}
+
+@layer base {
+  html {
+    background-color: #04070E;
+    color: #EDF2FB;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #04070E;
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    overflow-wrap: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Custom subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #04070E;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 179, 232, 0.22);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.42);
+}
+
+@keyframes gentle-orbit-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) scale(1.015);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes subtle-ring-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-orbit-drift {
+  animation: gentle-orbit-drift 14s ease-in-out infinite;
+}
+
+.animate-ring-slow {
+  animation: subtle-ring-spin 160s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-orbit-drift,
+  .animate-ring-slow {
+    animation: none;
+  }
+}
