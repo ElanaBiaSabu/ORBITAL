@@ -10,7 +10,8 @@ From planets and stars to galaxies and nebulae, ORBITAL aims to transform the wa
 
 ## ✨ Project Preview
 
-<!-- Add screenshots or a GIF of your actual website here -->
+<img width="957" height="368" alt="image" src="https://github.com/user-attachments/assets/f4bb736d-ffbb-450e-93a7-dbd0c9585fbe" />
+
 
 *An interactive journey through the universe.*
 
